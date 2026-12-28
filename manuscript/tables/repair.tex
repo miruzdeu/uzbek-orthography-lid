@@ -1,0 +1,25 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Detector & Repair & Uzbek recall & Turkish taken & \% of Turkish & Prec.\ 1:10 & Prec.\ 1:100 \\
+\midrule
+fastText & none & 16.6 & 0 & 0.000 & 100.0 & 100.0 \\
+fastText & respell, ASCII mark & 69.0 & 5 & 0.021 & 99.7 & 97.0 \\
+fastText & respell, U+02BB & 92.9 & 2,475 & 10.429 & 47.1 & 8.2 \\
+fastText & respell, ASCII, gate & 69.0 & 2 & 0.008 & 99.9 & 98.8 \\
+fastText & respell, U+02BB, gate & 92.9 & 336 & 1.416 & 86.8 & 39.6 \\
+fastText & CLD2 second opinion & 97.9 & 1 & 0.004 & 100.0 & 99.6 \\
+CLD2 & none & 97.8 & 1 & 0.004 & 100.0 & 99.6 \\
+CLD2 & respell, ASCII mark & 99.9 & 29 & 0.122 & 98.8 & 89.1 \\
+CLD2 & respell, U+02BB & 99.9 & 29 & 0.122 & 98.8 & 89.1 \\
+CLD2 & respell, ASCII, gate & 99.9 & 13 & 0.055 & 99.5 & 94.8 \\
+CLD2 & respell, U+02BB, gate & 99.9 & 13 & 0.055 & 99.5 & 94.8 \\
+CLD3 & none & 77.8 & 14 & 0.059 & 99.2 & 92.9 \\
+CLD3 & respell, ASCII mark & 99.9 & 238 & 1.003 & 90.9 & 49.9 \\
+CLD3 & respell, U+02BB & 99.9 & 238 & 1.003 & 90.9 & 49.9 \\
+CLD3 & respell, ASCII, gate & 99.9 & 120 & 0.506 & 95.2 & 66.4 \\
+CLD3 & respell, U+02BB, gate & 99.9 & 120 & 0.506 & 95.2 & 66.4 \\
+CLD3 & CLD2 second opinion & 98.8 & 15 & 0.063 & 99.4 & 94.0 \\
+small model & none & 99.7 & 13 & 0.055 & 99.5 & 94.8 \\
+small model, augmented & none & 100.0 & 80 & 0.337 & 96.7 & 74.8 \\
+\bottomrule
+\end{tabular}
