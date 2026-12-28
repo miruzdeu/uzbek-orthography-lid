@@ -1,0 +1,11 @@
+tokenizers==0.22.1
+torch
+scikit-learn
+numpy
+pandas
+scipy
+matplotlib
+pycld2==0.42
+fast-langdetect==1.2.0
+UzTransliterator==2.0.2
+pytest
