@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% the official Uzbek letter mark U+02BB, drawn as a turned comma
+\newcommand{\ok}{\textquoteleft}
+\newcommand{\uz}[1]{\textit{#1}}
+
+\title{One Law, Three Detectors: How Uzbek's 2026 Alphabet and Its Apostrophes\\Affect Off-the-Shelf Language Identification}
+\author{Mirmukhsin Saidrakhmanov\\
+Department of Business Administration, Gachon University, Seongnam, Republic of Korea\\
+\texttt{saidraxmanov.mir@gmail.com}}
+\date{Draft, 28 December 2026. Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On 21 October 2026 Uzbekistan signed into law a revised Latin alphabet that replaces \uz{o\ok}, \uz{g\ok}, \uz{sh} and \uz{ch} with \uz{\"o}, \uz{\u{g}}, \uz{\c{s}} and \uz{\c{c}}, effective 22 April 2027. Web-scale corpora are filtered by language identifiers trained before the reform, and the letters the reform introduces are those of Turkish and Azerbaijani. We measure what three widely used identifiers (fastText \texttt{lid.176.ftz}, CLD2 and CLD3) do when only the spelling of Uzbek text changes. On 1,012 FLORES-200 sentences, fastText recognises 92.9\% of Uzbek written with the official mark (U+02BB), 68.4\% when the same text uses an ASCII apostrophe, and 16.6\% in the 2026 alphabet, where most sentences are labelled Turkish. CLD3 falls from 99.9\% to 77.8\% and CLD2 from 99.9\% to 97.8\%. An audit of seven Uzbek text sources shows that the official mark is a minority choice outside curated treebanks. We then test simple repairs against 23,731 real Turkish sentences. Undoing the reform before a second fastText query restores recall but labels 10.4\% of Turkish sentences as Uzbek; asking CLD2 for a second opinion recovers 97.9\% of reformed Uzbek and captures one Turkish sentence. All text in the new alphabet is machine-converted, so these figures describe the reform's letter changes, not natively written 2027 Uzbek. Code and results are released.
+\end{abstract}
+
+\section{Introduction}
+Large multilingual corpora such as FineWeb-2 \citep{penedo2025fineweb2} are built by keeping documents that a language identifier (LID) assigns to the target language. When an identifier stops recognising a language, the language quietly disappears from the data that later models are trained on. For a language with a small web presence the loss is hard to see and slow to fix.
+
+Uzbek is a natural test of this risk. Its Latin alphabet of 1995 marks two letters with a turned comma, \uz{o\ok} and \uz{g\ok}, which writers type with at least five different characters. A law signed in October 2026 replaces those letters, and the digraphs \uz{sh} and \uz{ch}, with \uz{\"o}, \uz{\u{g}}, \uz{\c{s}} and \uz{\c{c}} from 22 April 2027 \citep{gazeta2026alphabet,uzdaily2026effect}. These letters are also used by Turkish and Azerbaijani, two related languages with much more web text.
+
+We ask a narrow question: \emph{when only the spelling of Uzbek text changes, do widely used language identifiers still call it Uzbek, and what does it cost to repair them?} Our contributions are:
+\begin{enumerate}
+\item a measurement of real apostrophe use in seven Uzbek text sources (Section~\ref{sec:audit});
+\item recall of three named identifiers on the same text in nine spellings, with a per-letter ablation (Section~\ref{sec:lid});
+\item an evaluation of six repairs that reports both recovered Uzbek and wrongly captured Turkish and Azerbaijani, with precision at realistic proportions (Section~\ref{sec:repair});
+\item a replication of earlier token-count results for twelve production tokenizers (Section~\ref{sec:tokens}).
+\end{enumerate}
+
+\section{Background: one language, several spellings}
+Uzbek was written in Cyrillic from 1940. A Latin alphabet was adopted in 1993 and revised in 1995, when \uz{\"o} and \uz{\u{g}} were replaced by \uz{o\ok} and \uz{g\ok}. The standard character for the mark is U+02BB (modifier letter turned comma), with U+02BC for the separate glottal sign (\uz{tutuq belgisi}). Keyboards rarely offer U+02BB, so writers substitute the ASCII apostrophe (U+0027), the backtick (U+0060), or the typographic quotes U+2018 and U+2019. Cyrillic remains in wide use. The 2026 law returns the two letters to \uz{\"o} and \uz{\u{g}} and adds \uz{\c{s}} and \uz{\c{c}} \citep{gazeta2026alphabet}. A single word such as \uz{o\ok{}g\ok{}il} (son) may therefore appear as \texttt{o'g'il}, \texttt{o`g`il}, \uz{\"o\u{g}il}, or in Cyrillic, and an identifier sees each as a different string.
+
+\section{Related work}
+\paragraph{Tokenization and the Uzbek reform.} Cross-language differences in token counts were shown by \citet{petrov2023} and \citet{ahia2023}, and sensitivity of tokenizers to language variation by \citet{wegmann2025}. Several 2026 studies measure token counts for Uzbek across alphabets and apostrophe forms \citep{yoldoshxojayev2026,qodiraliyev2026,rozimatov2026,ibadullaev2026,abdullayev2026}; \citet{yoldoshxojayev2026} also measure language-model accuracy, and \citet{norbaev2026uzblimp} build a grammar benchmark in all three alphabets. \citet{rajabov2026} report that Uzbek encoders trained on Latin lose accuracy on Cyrillic topic classification. Our token results (Section~\ref{sec:tokens}) replicate this line of work and are not claimed as new.
+
+\paragraph{Language identification.} fastText \citep{joulin2016bag}, CLD2 \citep{cld2} and CLD3 \citep{cld3} are widely used off-the-shelf identifiers. GlotLID \citep{kargaran2023glotlid} and OpenLID \citep{fedorova2026openlid} target low-resource and closely related languages, and \citet{fedorova2026openlid} stress that even small false-positive rates damage corpora of small languages. CHALIS \citep{tichy2026chalis} tests identifiers on transliterated text, removed diacritics and look-alike characters, but not Uzbek or real spelling reforms. \citet{benton2025} show that synthetic spelling variation in training data repairs LID for informally romanised text. \citet{hakimov2026turkicnlp} report GlotLID accuracy on Uzbek in one orthography. \citet{meister2026unilid} identify languages from tokenizer output.
+
+\section{Research gap, question and hypotheses}
+We found no measurement of how language identifiers treat Uzbek across apostrophe characters or in the 2026 alphabet (search of the open web, arXiv, ACL Anthology, Zenodo and GitHub in English on 28 December 2026; Uzbek- and Russian-language venues were not searched). The obvious repair, mapping the new letters back before identification, is cheap, but its cost on related languages has not been measured.
+
+\textbf{Research question.} For named, widely used identifiers, how much Uzbek text stops being recognised when only its spelling changes, and which repairs recover it without capturing Turkish and Azerbaijani text?
+
+\textbf{Hypotheses.} \emph{H1:} recall falls for the 2026 alphabet, and the lost sentences go mostly to Turkish or Azerbaijani. \emph{H2:} recall also depends on which character is typed for the mark. \emph{H3:} reversing the reform before a second query restores recall but raises false positives on real Turkish text. The hypotheses were written during this study, not registered before it.
+
+\section{Method}
+\subsection{Spelling variants}
+A small, unit-tested module (\texttt{orthography.py}, 19 tests) maps any Latin input to a canonical form with U+02BB for the letter mark and U+02BC for the glottal sign, and from there to each variant: the mark as U+02BB, U+2018, U+2019, ASCII apostrophe or backtick, no mark, and the 2026 alphabet. Two earlier reform proposals with other letters (\uz{\=o}/\uz{\=g}, and \uz{\~o}) are kept as clearly labelled historical variants. Cyrillic text is either the original publication or, for news, the output of the rule-based transliterator of \citet{salaev2022}.
+
+\subsection{Data}
+\textbf{FLORES-200 devtest} (1,012 sentences) \citep{nllb2022}, in the spellings released by \citet{yoldoshxojayev2026} (commit 2b58ba8). Our own converter reproduces their 2026-alphabet file exactly for 924 of 1,012 sentences, ignoring the apostrophe character; every difference we inspected is a foreign name (\uz{Bush}, \uz{Bishkek}) that their converter leaves unchanged.
+\textbf{Literary and news documents} of \citet{salaev2022}: 93 documents (217,379 words) published in both Cyrillic and Latin with identical word counts, from which we cut parallel windows of 3, 8 and 20 words.
+\textbf{X-WMT} news \citep{mirzakhalov2021}: 900 English--Uzbek sentence pairs, and the Turkic sides of other X-WMT pairs.
+\textbf{Controls:} all sentences of at least five words from UD Turkish PUD, Kenet and BOUN (23,731 after removing duplicates) and UD Azerbaijani TueCL (61) \citep{demarneffe2021ud}.
+\textbf{Audit sources:} the manually annotated app reviews of \citet{kuriyozov2022sentiment}, X-WMT, the \citet{salaev2022} documents, three UD Uzbek treebanks and the Uzbek Universal Declaration of Human Rights.
+
+\subsection{Identifiers}
+fastText \texttt{lid.176.ftz} (the compressed 176-language model) called directly through \texttt{fasttext-predict} with no truncation; CLD2 through \texttt{pycld2} 0.42, where the 10 inputs it rejects with an error are counted as not Uzbek; CLD3 through \texttt{cld3-asm} 4.0.0 with a minimum of 0 and a maximum of 2,000 input bytes. CLD3's result depends on this setting: an independent rerun with the package defaults gave 49.3\% recall on U+02BB FLORES text. \texttt{lingua} and \texttt{py3langid} were dropped because they have no Uzbek label in the versions installed.
+
+\subsection{Measures}
+For identifier $d$ and a set $S$ of Uzbek texts in variant $v$, recall is
+\begin{equation}
+R_d(v) = \frac{1}{|S|}\sum_{x\in S}\mathbf{1}\left[d(x)=\texttt{uz}\right].
+\end{equation}
+For a set $T$ of texts in another language, the false-positive rate is $F_d=\frac{1}{|T|}\sum_{x\in T}\mathbf{1}[d(x)=\texttt{uz}]$. If a pool contains $\rho$ Turkish sentences for each Uzbek one, the share of texts labelled Uzbek that really are Uzbek is
+\begin{equation}
+P_d(\rho)=\frac{R_d}{R_d+\rho\,F_d}.
+\label{eq:prec}
+\end{equation}
+We report $\rho=10$ and $\rho=100$ as illustrations, not as estimates of real web proportions. Intervals are 95\% Wilson intervals for FLORES and Turkish, and document-level bootstrap intervals (2,000 resamples) for windows from the \citet{salaev2022} documents, since windows from one document are not independent.
+
+\subsection{Repairs}
+For an identifier $d$ and an input $x$ not labelled Uzbek: \emph{respell} maps \uz{\"o, \u{g}, \c{s}, \c{c}} back to \uz{o\ok, g\ok, sh, ch} and accepts the second answer if it is Uzbek. As implemented, respell first rewrites every apostrophe between or after letters to the canonical marks (U+02BB after \uz{o}/\uz{g}, U+02BC elsewhere), then writes the marks either as U+02BB/U+02BC or both as the ASCII apostrophe. The first step also changes the apostrophes that Turkish places before suffixes on names (\uz{EMicro'ya}); an independent reimplementation without it found 2,409 rather than 2,475 Turkish false positives for the U+02BB variant and 70.3\% rather than 69.0\% recall for the ASCII variant; \emph{gate} applies respell only to text containing none of \uz{\"u}, dotless \uz{\i} or the Azerbaijani schwa, letters of Turkish or Azerbaijani that Uzbek lacks; \emph{second opinion} accepts Uzbek if CLD2 says so. Finally we train a \emph{small model}, a character 1--4-gram logistic regression on X-WMT news in ten languages (Uzbek, Turkish, Azerbaijani, Kazakh, Kyrgyz, Bashkir, Karakalpak, Sakha, Russian, English), with and without respelled copies of the Uzbek training text. None of the FLORES or treebank evaluation text is used to train it.
+
+\section{Results}
+\subsection{Which apostrophe do Uzbek writers use?}\label{sec:audit}
+Table~\ref{tab:audit} counts the character after \uz{o} or \uz{g}. Only curated sources (two UD treebanks and the Declaration of Human Rights) use U+02BB consistently. App reviews use the ASCII apostrophe 95.7\% of the time, X-WMT news uses U+2019 93.2\% of the time, and the published literary documents use U+2018 87.9\% of the time. The official form is therefore not the form identifiers usually meet.
+
+\begin{table}[t]
+\centering\small
+\caption{Character used for the letter mark after \uz{o}/\uz{g}, \% of marks per source.}
+\label{tab:audit}
+\input{tables/audit.tex}
+\end{table}
+
+\subsection{Recall by spelling}\label{sec:lid}
+Figure~\ref{fig:lid}a and Table~\ref{tab:lid} show recall on the same content in each spelling. CLD2 is nearly unaffected by apostrophes and loses 2.1 points on the 2026 alphabet in FLORES. CLD3 ignores the apostrophe character but loses 22.1 points on the 2026 alphabet, labelling 21.3\% of 20-word windows Azerbaijani. fastText depends on both: on 20-word windows its recall is 94.8\% with U+02BB, 59.1\% with the ASCII apostrophe and 9.6\% in the 2026 alphabet, where it labels 87.4\% of windows Turkish. This supports H1 for all three identifiers and H2 for fastText alone. Uzbek Cyrillic is never labelled Uzbek by fastText or CLD3: fastText labels 48.3\% of 20-word windows Russian and 23.3\% Tajik, and CLD3 labels 90.2\% Tajik. CLD2 recognises Cyrillic Uzbek.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_lid.png}
+\caption{\textbf{(a)} Share of 1,012 FLORES-200 Uzbek sentences labelled Uzbek, by spelling; bars are 95\% Wilson intervals. \textbf{(b)} For fastText on the 2026 alphabet, recall against Turkish sentences labelled Uzbek (per 10,000 of 23,731 from three UD treebanks) for five repairs. The horizontal axis is linear below 1 and logarithmic above.}
+\label{fig:lid}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Recall (\%) on parallel windows of 3, 8 and 20 words from 93 Uzbek documents (2,325, 2,270 and 1,711 windows).}
+\label{tab:lid}
+\input{tables/lid.tex}
+\end{table}
+
+\subsection{Which letter matters? (ablation)}
+Applying one letter change at a time (Table~\ref{tab:ablation}) shows that no single letter explains the fastText loss. On news sentences, \uz{\c{s}} alone lowers recall from 54.8\% to 27.9\%, \uz{\"o} to 39.9\%, \uz{\c{c}} to 44.8\% and \uz{\u{g}} to 53.6\%; all four together give 9.2\%. For CLD3 the digraph letters matter most: \uz{\c{s}} and \uz{\c{c}} together lower news recall from 99.2\% to 91.7\%, and all four to 79.1\%. The pattern is the same in literary text.
+
+\begin{table}[t]
+\centering\small
+\caption{Recall (\%) with one or more letter changes applied (literary: 1,711 windows of 20 words; news: 900 X-WMT sentences). ``none'' is the ASCII-apostrophe text.}
+\label{tab:ablation}
+\input{tables/ablation.tex}
+\end{table}
+
+\subsection{Repairs and their cost}\label{sec:repair}
+Table~\ref{tab:repair} and Figure~\ref{fig:lid}b give each repair's recall on 2026-alphabet FLORES and its false positives on 23,731 Turkish sentences. Respelling with U+02BB before a second fastText query restores recall to 92.9\%, the level of the original text, but labels 2,475 Turkish sentences (10.4\%) Uzbek. At $\rho=100$ Turkish sentences per Uzbek one, only 8.2\% of what this pipeline keeps as Uzbek would be Uzbek (Eq.~\ref{eq:prec}). Respelling with an ASCII apostrophe barely captures Turkish (5 sentences) but recovers only 69.0\%, because fastText also struggles with the ASCII form (Section~\ref{sec:lid}). The letter gate cuts the U+02BB repair's Turkish errors to 336 (1.4\%) at the same recall. Asking CLD2 for a second opinion gives 97.9\% recall with one Turkish error. The small character model, trained without any reformed text, recognises 99.7\% of 2026-alphabet Uzbek with 13 Turkish errors; adding respelled Uzbek to its training raises recall to 100\% and Turkish errors to 80. These results support H3: recall is easy to recover, and the cost appears only when related languages are measured.
+
+\textbf{Sentence length.} FLORES sentences are longer (median 17 words) than the Turkish controls (median 10). Cutting every Uzbek sentence to its first 10 words lowers recall throughout but leaves the pattern intact: fastText recognises 79.3\% of U+02BB text, 48.3\% of ASCII text and 16.3\% of 2026-alphabet text; CLD3 69.9\% and CLD2 94.9\% of 2026-alphabet text; the CLD2 second opinion recovers 95.3\% for fastText. At 5 words the CLD2 second opinion recovers 83.5\% and CLD2 alone 82.5\%.
+
+\begin{table}[t]
+\centering\small
+\caption{Repairs on 2026-alphabet FLORES Uzbek (1,012) and UD Turkish (23,731). Precision assumes 10 or 100 Turkish sentences per Uzbek sentence (Eq.~\ref{eq:prec}).}
+\label{tab:repair}
+\resizebox{\linewidth}{!}{\input{tables/repair.tex}}
+\end{table}
+
+\IfFileExists{tables/sentiment.tex}{\input{sentiment_section.tex}}{}
+
+\subsection{Token counts (replication)}\label{sec:tokens}
+Across twelve production tokenizers on the 93 parallel documents (Table~\ref{tab:tokens}), Cyrillic needs 1.085 to 2.520 times as many tokens as the same text in ASCII-apostrophe Latin, and the 2026 alphabet changes counts by $-4.3\%$ to $+2.8\%$, consistent in direction and size with \citet{yoldoshxojayev2026}. U+02BB costs up to 6.0\% more tokens than the ASCII apostrophe (GPT-4, Llama~3). For eight of the twelve tokenizers, every word containing U+02BB has a token boundary between the letter and its mark; DeepSeek V3 joins them in 23.9\% of such words, GPT-4o and gpt-oss in 52.8\% and Mistral Nemo in 78.3\%. Words with a marked letter are 13.6\% of all words. Normalising real text to ASCII saves at most 4.6\% of tokens (GPT-2) and under 2\% for the other tokenizers.
+
+\begin{table}[t]
+\centering\small
+\caption{Tokens per word for ASCII-apostrophe Latin, and token count relative to it, on 93 parallel documents (217,379 words). Gemini's and DeepSeek V4's mirrors duplicate Gemma 1 and DeepSeek V3 and are omitted.}
+\label{tab:tokens}
+\input{tables/tokens.tex}
+\end{table}
+
+\section{Discussion}
+The three identifiers fail in different ways, which matters for anyone filtering Uzbek data before and after April 2027. CLD2 is robust to every spelling we tested, including Cyrillic. CLD3 is robust to apostrophes but sends a fifth of reformed text to Azerbaijani. fastText \texttt{lid.176.ftz} is sensitive even to which apostrophe a writer types, so it already discards a large part of ordinary Uzbek web text, and it sends reformed Uzbek to Turkish. The reform is likely to make the fastText problem worse for data collected after 2027 unless the identifier is retrained or combined with another.
+
+The repair results carry the main practical message. Undoing the reform looks perfect when only Uzbek is measured, because the reformed text was made from the original. Measured against real Turkish, the same repair would flood an Uzbek corpus with Turkish wherever Turkish text is common. Any repair should be reported with its false-positive rate on related languages, as \citet{fedorova2026openlid} argue for closely related languages in general. A cheap combination of identifiers did best here.
+
+\section{Limitations}
+\textbf{No natively written 2027 text.} All 2026-alphabet text is converted by rule from current Latin. Real writers may mix alphabets, keep foreign names unchanged, or make choices that rules do not. Results describe the letter changes, not future usage. A native-speaker check of 100 converted sentences is prepared but not yet completed.
+\textbf{Detector choice and settings.} We tested three common identifiers with one setting each, and only the compressed fastText model. GlotLID, OpenLID, the NLLB identifier and the uncompressed \texttt{lid.176.bin} were not tested, because their model host was unreachable from our environment; claims are limited to the identifiers named.
+\textbf{Data overlap.} FLORES and UD sentences may appear in the identifiers' training data, which could inflate recall on the original spelling.
+\textbf{Controls.} Uzbek test sentences are longer than the Turkish controls; Section~\ref{sec:repair} reports a length-matched check. Turkish controls come from treebanks, not web text, and the Azerbaijani control has only 61 sentences. Kazakh, Kyrgyz and Karakalpak controls were small X-WMT samples. The values of $\rho$ are illustrations.
+\textbf{Converter agreement.} Our converter and that of \citet{yoldoshxojayev2026} disagree on foreign names in 88 of 1,012 sentences.
+
+\section{Conclusion}
+Whether a language identifier still recognises Uzbek depends on the identifier, on the apostrophe a writer types, and on the alphabet the 2026 law introduces. The fastText model we tested recognises fewer than one in five reformed FLORES sentences, and the obvious repair trades that loss for heavy Turkish contamination. Combining identifiers recovered reformed Uzbek at almost no cost in our tests. We encourage corpus builders to measure Uzbek recall in every spelling, and false positives on related languages, before and after April 2027.
+
+\section*{Data, code and AI assistance}
+An independent reimplementation of the main measures from a written specification, made without reading our code, reproduced the recall values in Figure~\ref{fig:lid}a exactly and the repair results to within the differences noted in Section~\ref{sec:repair}. Code, configuration, all result tables and a script that downloads every dataset at a fixed commit are in the accompanying repository. No dataset is redistributed. Data licences: FLORES-200 and its converted versions CC BY-SA 4.0; UD Turkish Kenet and BOUN CC BY-SA 4.0, PUD CC BY-SA 3.0. The experiments, code and much of the text of this draft were produced with substantial help from an AI assistant (Claude, Anthropic), working under the author's direction. The author is a native Uzbek speaker who reads Latin and Cyrillic and is responsible for checking the converted text and the claims made here.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

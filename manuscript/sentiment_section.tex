@@ -1,0 +1,9 @@
+\subsection{Does spelling matter for a downstream classifier?}\label{sec:sentiment}
+As a supporting experiment we trained four sentiment classifiers on the 3,614 manually labelled app reviews of \citet{kuriyozov2022sentiment} after removing exact and near duplicates (5-fold cross-validation, 3 seeds): word and character TF-IDF with logistic regression, logistic regression over GPT-4o tokens, and a character CNN trained from scratch in PyTorch. Each was trained on reviews as written (95.7\% ASCII apostrophes) and tested on the same reviews respelled (Table~\ref{tab:sentiment}). Apostrophe changes cost at most 2.3 points of macro-F1 (word TF-IDF, U+2018). The 2026 alphabet costs 1.7 to 5.6 points, most for the word model. Transliterated Cyrillic reduces every model to between 0.30 and 0.53 macro-F1, close to or below guessing. Adding one respelled copy of each training review recovers most of the loss (Cyrillic 0.77 to 0.83). Normalising every input to canonical Latin removes the loss entirely, but this is expected by construction, because the test variants were generated from the same text by rule; it is not evidence that normalisation works on natively written Cyrillic or 2027 text.
+
+\begin{table}[t]
+\centering\small
+\caption{Macro-F1 of sentiment classifiers trained on reviews as written and tested on respelled copies (mean of 15 folds). ``augment'': training adds one respelled copy of each review; ``normalise'': all text mapped to canonical Latin.}
+\label{tab:sentiment}
+\input{tables/sentiment.tex}
+\end{table}
