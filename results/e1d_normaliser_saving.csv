@@ -1,0 +1,145 @@
+tokenizer,label,source,target,raw_tokens,norm_tokens,saving_pct
+gpt2,GPT-2,news (X-WMT),lat_ascii,59456,57635,3.062769106566199
+gpt2,GPT-2,news (X-WMT),lat_2018,59456,59561,-0.1766011840688808
+gpt2,GPT-2,news (X-WMT),lat_2019,59456,59561,-0.1766011840688808
+gpt2,GPT-2,news (X-WMT),lat_02BB,59456,59561,-0.1766011840688808
+gpt2,GPT-2,literary (Salaev),lat_ascii,787714,751822,4.5564760814204135
+gpt2,GPT-2,literary (Salaev),lat_2018,787714,787730,-0.0020311940628126024
+gpt2,GPT-2,literary (Salaev),lat_2019,787714,787730,-0.0020311940628126024
+gpt2,GPT-2,literary (Salaev),lat_02BB,787714,787730,-0.0020311940628126024
+gpt2,GPT-2,app reviews,lat_ascii,80955,80937,0.022234574763757564
+gpt2,GPT-2,app reviews,lat_2018,80955,84058,-3.832993638441118
+gpt2,GPT-2,app reviews,lat_2019,80955,84058,-3.832993638441118
+gpt2,GPT-2,app reviews,lat_02BB,80955,84058,-3.832993638441118
+gpt4,GPT-4 (cl100k),news (X-WMT),lat_ascii,54685,54508,0.32367193928865
+gpt4,GPT-4 (cl100k),news (X-WMT),lat_2018,54685,54894,-0.38218890006400663
+gpt4,GPT-4 (cl100k),news (X-WMT),lat_2019,54685,54667,0.03291579043613879
+gpt4,GPT-4 (cl100k),news (X-WMT),lat_02BB,54685,56713,-3.708512389137786
+gpt4,GPT-4 (cl100k),literary (Salaev),lat_ascii,706560,699106,1.054970561594204
+gpt4,GPT-4 (cl100k),literary (Salaev),lat_2018,706560,706563,-0.00042459239131265036
+gpt4,GPT-4 (cl100k),literary (Salaev),lat_2019,706560,702944,0.5117753623188448
+gpt4,GPT-4 (cl100k),literary (Salaev),lat_02BB,706560,740757,-4.839928668478266
+gpt4,GPT-4 (cl100k),app reviews,lat_ascii,76743,76710,0.04300066455572571
+gpt4,GPT-4 (cl100k),app reviews,lat_2018,76743,77579,-1.089350168745029
+gpt4,GPT-4 (cl100k),app reviews,lat_2019,76743,77362,-0.8065882230301025
+gpt4,GPT-4 (cl100k),app reviews,lat_02BB,76743,80611,-5.040199106107401
+gpt4o,GPT-4o (o200k),news (X-WMT),lat_ascii,44888,44488,0.8911067545891993
+gpt4o,GPT-4o (o200k),news (X-WMT),lat_2018,44888,45087,-0.44332561040811846
+gpt4o,GPT-4o (o200k),news (X-WMT),lat_2019,44888,44853,0.07797184102655841
+gpt4o,GPT-4o (o200k),news (X-WMT),lat_02BB,44888,44658,0.5123863838887854
+gpt4o,GPT-4o (o200k),literary (Salaev),lat_ascii,595475,585694,1.642554263403162
+gpt4o,GPT-4o (o200k),literary (Salaev),lat_2018,595475,595475,0.0
+gpt4o,GPT-4o (o200k),literary (Salaev),lat_2019,595475,590982,0.7545236995675775
+gpt4o,GPT-4o (o200k),literary (Salaev),lat_02BB,595475,587653,1.313573197867246
+gpt4o,GPT-4o (o200k),app reviews,lat_ascii,62039,61970,0.11122036138557778
+gpt4o,GPT-4o (o200k),app reviews,lat_2018,62039,63316,-2.0583826302809527
+gpt4o,GPT-4o (o200k),app reviews,lat_2019,62039,62651,-0.98647624881123
+gpt4o,GPT-4o (o200k),app reviews,lat_02BB,62039,62704,-1.0719063814697227
+gptoss,gpt-oss,news (X-WMT),lat_ascii,44888,44488,0.8911067545891993
+gptoss,gpt-oss,news (X-WMT),lat_2018,44888,45087,-0.44332561040811846
+gptoss,gpt-oss,news (X-WMT),lat_2019,44888,44853,0.07797184102655841
+gptoss,gpt-oss,news (X-WMT),lat_02BB,44888,44658,0.5123863838887854
+gptoss,gpt-oss,literary (Salaev),lat_ascii,595475,585694,1.642554263403162
+gptoss,gpt-oss,literary (Salaev),lat_2018,595475,595475,0.0
+gptoss,gpt-oss,literary (Salaev),lat_2019,595475,590982,0.7545236995675775
+gptoss,gpt-oss,literary (Salaev),lat_02BB,595475,587653,1.313573197867246
+gptoss,gpt-oss,app reviews,lat_ascii,62039,61970,0.11122036138557778
+gptoss,gpt-oss,app reviews,lat_2018,62039,63316,-2.0583826302809527
+gptoss,gpt-oss,app reviews,lat_2019,62039,62651,-0.98647624881123
+gptoss,gpt-oss,app reviews,lat_02BB,62039,62704,-1.0719063814697227
+llama2,Llama 2,news (X-WMT),lat_ascii,59048,59048,0.0
+llama2,Llama 2,news (X-WMT),lat_2018,59048,59048,0.0
+llama2,Llama 2,news (X-WMT),lat_2019,59048,59048,0.0
+llama2,Llama 2,news (X-WMT),lat_02BB,59048,59048,0.0
+llama2,Llama 2,literary (Salaev),lat_ascii,764330,764170,0.02093336647782662
+llama2,Llama 2,literary (Salaev),lat_2018,764330,764330,0.0
+llama2,Llama 2,literary (Salaev),lat_2019,764330,764306,0.003140004971668997
+llama2,Llama 2,literary (Salaev),lat_02BB,764330,764330,0.0
+llama2,Llama 2,app reviews,lat_ascii,82709,82709,0.0
+llama2,Llama 2,app reviews,lat_2018,82709,82710,-0.0012090582645285508
+llama2,Llama 2,app reviews,lat_2019,82709,82709,0.0
+llama2,Llama 2,app reviews,lat_02BB,82709,82710,-0.0012090582645285508
+llama3,Llama 3,news (X-WMT),lat_ascii,53227,53133,0.1766021004377505
+llama3,Llama 3,news (X-WMT),lat_2018,53227,53504,-0.5204125725665643
+llama3,Llama 3,news (X-WMT),lat_2019,53227,53202,0.04696864373344711
+llama3,Llama 3,news (X-WMT),lat_02BB,53227,55327,-3.945366073609269
+llama3,Llama 3,literary (Salaev),lat_ascii,691777,684770,1.0128986653213379
+llama3,Llama 3,literary (Salaev),lat_2018,691777,691776,0.00014455525407797154
+llama3,Llama 3,literary (Salaev),lat_2019,691777,685903,0.8491175624514846
+llama3,Llama 3,literary (Salaev),lat_02BB,691777,726068,-4.9569442175730005
+llama3,Llama 3,app reviews,lat_ascii,75160,75130,0.0399148483235745
+llama3,Llama 3,app reviews,lat_2018,75160,75947,-1.0470995210218215
+llama3,Llama 3,app reviews,lat_2019,75160,75568,-0.5428419372006443
+llama3,Llama 3,app reviews,lat_02BB,75160,78980,-5.08249068653539
+gemma,Gemma 1,news (X-WMT),lat_ascii,49498,49499,-0.0020202836478189212
+gemma,Gemma 1,news (X-WMT),lat_2018,49498,49498,0.0
+gemma,Gemma 1,news (X-WMT),lat_2019,49498,49498,0.0
+gemma,Gemma 1,news (X-WMT),lat_02BB,49498,49499,-0.0020202836478189212
+gemma,Gemma 1,literary (Salaev),lat_ascii,648776,648712,0.009864729891362334
+gemma,Gemma 1,literary (Salaev),lat_2018,648776,648776,0.0
+gemma,Gemma 1,literary (Salaev),lat_2019,648776,648712,0.009864729891362334
+gemma,Gemma 1,literary (Salaev),lat_02BB,648776,648911,-0.0208084146146037
+gemma,Gemma 1,app reviews,lat_ascii,69304,69304,0.0
+gemma,Gemma 1,app reviews,lat_2018,69304,69305,-0.001442918157690265
+gemma,Gemma 1,app reviews,lat_2019,69304,69304,0.0
+gemma,Gemma 1,app reviews,lat_02BB,69304,69305,-0.001442918157690265
+gemma3,Gemma 3,news (X-WMT),lat_ascii,47666,47667,-0.002097931439593026
+gemma3,Gemma 3,news (X-WMT),lat_2018,47666,47666,0.0
+gemma3,Gemma 3,news (X-WMT),lat_2019,47666,47666,0.0
+gemma3,Gemma 3,news (X-WMT),lat_02BB,47666,47667,-0.002097931439593026
+gemma3,Gemma 3,literary (Salaev),lat_ascii,634135,634071,0.01009248819258124
+gemma3,Gemma 3,literary (Salaev),lat_2018,634135,634135,0.0
+gemma3,Gemma 3,literary (Salaev),lat_2019,634135,634070,0.010250183320581474
+gemma3,Gemma 3,literary (Salaev),lat_02BB,634135,634270,-0.02128884228120853
+gemma3,Gemma 3,app reviews,lat_ascii,67129,67129,0.0
+gemma3,Gemma 3,app reviews,lat_2018,67129,67130,-0.00148966914448323
+gemma3,Gemma 3,app reviews,lat_2019,67129,67129,0.0
+gemma3,Gemma 3,app reviews,lat_02BB,67129,67130,-0.00148966914448323
+qwen3,Qwen 3,news (X-WMT),lat_ascii,54997,54823,0.31638089350328746
+qwen3,Qwen 3,news (X-WMT),lat_2018,54997,55211,-0.38911213338910233
+qwen3,Qwen 3,news (X-WMT),lat_2019,54997,54982,0.02727421495718474
+qwen3,Qwen 3,news (X-WMT),lat_02BB,54997,55275,-0.5054821172064017
+qwen3,Qwen 3,literary (Salaev),lat_ascii,707285,699837,1.053040853404219
+qwen3,Qwen 3,literary (Salaev),lat_2018,707285,707288,-0.00042415716436927653
+qwen3,Qwen 3,literary (Salaev),lat_2019,707285,703662,0.5122404688350568
+qwen3,Qwen 3,literary (Salaev),lat_02BB,707285,708076,-0.11183610567169211
+qwen3,Qwen 3,app reviews,lat_ascii,76563,76542,0.027428392304373883
+qwen3,Qwen 3,app reviews,lat_2018,76563,77408,-1.103666261771341
+qwen3,Qwen 3,app reviews,lat_2019,76563,77190,-0.818933427373536
+qwen3,Qwen 3,app reviews,lat_02BB,76563,77431,-1.1337068819142315
+mistral_nemo,Mistral Nemo,news (X-WMT),lat_ascii,47180,46816,0.771513353115727
+mistral_nemo,Mistral Nemo,news (X-WMT),lat_2018,47180,47365,-0.39211530309453124
+mistral_nemo,Mistral Nemo,news (X-WMT),lat_2019,47180,47165,0.03179313268334427
+mistral_nemo,Mistral Nemo,news (X-WMT),lat_02BB,47180,45284,4.018651971174226
+mistral_nemo,Mistral Nemo,literary (Salaev),lat_ascii,633784,622634,1.7592744531259807
+mistral_nemo,Mistral Nemo,literary (Salaev),lat_2018,633784,633790,-0.0009466947729741548
+mistral_nemo,Mistral Nemo,literary (Salaev),lat_2019,633784,629758,0.63523219267132
+mistral_nemo,Mistral Nemo,literary (Salaev),lat_02BB,633784,601460,5.100160306981561
+mistral_nemo,Mistral Nemo,app reviews,lat_ascii,66913,66887,0.03885642550774948
+mistral_nemo,Mistral Nemo,app reviews,lat_2018,66913,67916,-1.4989613378566302
+mistral_nemo,Mistral Nemo,app reviews,lat_2019,66913,67702,-1.17914306636977
+mistral_nemo,Mistral Nemo,app reviews,lat_02BB,66913,65226,2.5211842242912397
+deepseek_v3,DeepSeek V3,news (X-WMT),lat_ascii,53818,53296,0.9699357092422645
+deepseek_v3,DeepSeek V3,news (X-WMT),lat_2018,53818,53819,-0.0018581143855112003
+deepseek_v3,DeepSeek V3,news (X-WMT),lat_2019,53818,53818,0.0
+deepseek_v3,DeepSeek V3,news (X-WMT),lat_02BB,53818,53463,0.6596306068601621
+deepseek_v3,DeepSeek V3,literary (Salaev),lat_ascii,695974,687129,1.2708808087658396
+deepseek_v3,DeepSeek V3,literary (Salaev),lat_2018,695974,695976,-0.0002873670568170894
+deepseek_v3,DeepSeek V3,literary (Salaev),lat_2019,695974,695778,0.02816197156790823
+deepseek_v3,DeepSeek V3,literary (Salaev),lat_02BB,695974,689013,1.0001810412457957
+deepseek_v3,DeepSeek V3,app reviews,lat_ascii,75359,75331,0.0371554824241338
+deepseek_v3,DeepSeek V3,app reviews,lat_2018,75359,76246,-1.1770326039358237
+deepseek_v3,DeepSeek V3,app reviews,lat_2019,75359,76245,-1.1757056224206863
+deepseek_v3,DeepSeek V3,app reviews,lat_02BB,75359,75837,-0.6342971642405049
+claude,Claude (legacy mirror),news (X-WMT),lat_ascii,56389,56220,0.2997038429480958
+claude,Claude (legacy mirror),news (X-WMT),lat_2018,56389,56386,0.005320186561208473
+claude,Claude (legacy mirror),news (X-WMT),lat_2019,56389,56386,0.005320186561208473
+claude,Claude (legacy mirror),news (X-WMT),lat_02BB,56389,58141,-3.1069889517459037
+claude,Claude (legacy mirror),literary (Salaev),lat_ascii,735549,733561,0.2702743121124507
+claude,Claude (legacy mirror),literary (Salaev),lat_2018,735549,735551,-0.00027190574658497724
+claude,Claude (legacy mirror),literary (Salaev),lat_2019,735549,735527,0.0029909632125124652
+claude,Claude (legacy mirror),literary (Salaev),lat_02BB,735549,768957,-4.541913591072788
+claude,Claude (legacy mirror),app reviews,lat_ascii,79740,79726,0.017557060446449224
+claude,Claude (legacy mirror),app reviews,lat_2018,79740,79845,-0.13167795334838583
+claude,Claude (legacy mirror),app reviews,lat_2019,79740,79844,-0.13042387760220375
+claude,Claude (legacy mirror),app reviews,lat_02BB,79740,82854,-3.9051918735891755

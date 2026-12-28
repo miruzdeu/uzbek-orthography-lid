@@ -1,0 +1,43 @@
+words,spelling,detector,repair,recall
+5,okina,fastText lid.176.ftz,none,0.5316205533596838
+5,okina,CLD2,none,0.9387351778656127
+5,okina,CLD3,none,0.8883399209486166
+5,ascii,fastText lid.176.ftz,none,0.27865612648221344
+5,ascii,CLD2,none,0.9387351778656127
+5,ascii,CLD3,none,0.8883399209486166
+5,new,fastText lid.176.ftz,none,0.13636363636363635
+5,new,fastText lid.176.ftz,"retry, U+02BB mark",0.5345849802371542
+5,new,fastText lid.176.ftz,CLD2 second opinion,0.8349802371541502
+5,new,CLD2,none,0.825098814229249
+5,new,CLD2,"retry, U+02BB mark",0.9407114624505929
+5,new,CLD3,none,0.5444664031620553
+5,new,CLD3,"retry, U+02BB mark",0.8932806324110671
+5,new,CLD3,CLD2 second opinion,0.8646245059288538
+10,okina,fastText lid.176.ftz,none,0.7934782608695652
+10,okina,CLD2,none,0.9940711462450593
+10,okina,CLD3,none,0.9940711462450593
+10,ascii,fastText lid.176.ftz,none,0.48320158102766797
+10,ascii,CLD2,none,0.9940711462450593
+10,ascii,CLD3,none,0.9940711462450593
+10,new,fastText lid.176.ftz,none,0.16304347826086957
+10,new,fastText lid.176.ftz,"retry, U+02BB mark",0.7974308300395256
+10,new,fastText lid.176.ftz,CLD2 second opinion,0.9525691699604744
+10,new,CLD2,none,0.9486166007905138
+10,new,CLD2,"retry, U+02BB mark",0.9940711462450593
+10,new,CLD3,none,0.6986166007905138
+10,new,CLD3,"retry, U+02BB mark",0.9940711462450593
+10,new,CLD3,CLD2 second opinion,0.9644268774703557
+full,okina,fastText lid.176.ftz,none,0.9288537549407114
+full,okina,CLD2,none,0.9990118577075099
+full,okina,CLD3,none,0.9990118577075099
+full,ascii,fastText lid.176.ftz,none,0.6837944664031621
+full,ascii,CLD2,none,0.9990118577075099
+full,ascii,CLD3,none,0.9990118577075099
+full,new,fastText lid.176.ftz,none,0.16600790513833993
+full,new,fastText lid.176.ftz,"retry, U+02BB mark",0.9288537549407114
+full,new,fastText lid.176.ftz,CLD2 second opinion,0.9792490118577075
+full,new,CLD2,none,0.9782608695652174
+full,new,CLD2,"retry, U+02BB mark",0.9990118577075099
+full,new,CLD3,none,0.7776679841897233
+full,new,CLD3,"retry, U+02BB mark",0.9990118577075099
+full,new,CLD3,CLD2 second opinion,0.9881422924901185

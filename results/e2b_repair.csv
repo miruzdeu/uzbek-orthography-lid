@@ -1,0 +1,91 @@
+detector,text,method,n,share_called_uz
+fastText lid.176.ftz,uz reform_2026,detector alone,900,0.09222222222222222
+fastText lid.176.ftz,uz reform_2026,retry,900,0.5511111111111111
+fastText lid.176.ftz,uz reform_2026,retry + letter gate,900,0.5511111111111111
+fastText lid.176.ftz,uz lat_ascii,detector alone,900,0.5477777777777778
+fastText lid.176.ftz,uz lat_ascii,retry,900,0.5477777777777778
+fastText lid.176.ftz,uz lat_ascii,retry + letter gate,900,0.5477777777777778
+fastText lid.176.ftz,tr,detector alone,600,0.0
+fastText lid.176.ftz,tr,retry,600,0.0
+fastText lid.176.ftz,tr,retry + letter gate,600,0.0
+fastText lid.176.ftz,az,detector alone,600,0.0
+fastText lid.176.ftz,az,retry,600,0.0
+fastText lid.176.ftz,az,retry + letter gate,600,0.0
+fastText lid.176.ftz,kk,detector alone,700,0.0
+fastText lid.176.ftz,kk,retry,700,0.0
+fastText lid.176.ftz,kk,retry + letter gate,700,0.0
+fastText lid.176.ftz,ky,detector alone,500,0.0
+fastText lid.176.ftz,ky,retry,500,0.0
+fastText lid.176.ftz,ky,retry + letter gate,500,0.0
+fastText lid.176.ftz,ba,detector alone,900,0.0
+fastText lid.176.ftz,ba,retry,900,0.0
+fastText lid.176.ftz,ba,retry + letter gate,900,0.0
+fastText lid.176.ftz,kaa,detector alone,300,0.0
+fastText lid.176.ftz,kaa,retry,300,0.0
+fastText lid.176.ftz,kaa,retry + letter gate,300,0.0
+fastText lid.176.ftz,ru,detector alone,900,0.0
+fastText lid.176.ftz,ru,retry,900,0.0
+fastText lid.176.ftz,ru,retry + letter gate,900,0.0
+fastText lid.176.ftz,en,detector alone,900,0.0
+fastText lid.176.ftz,en,retry,900,0.0
+fastText lid.176.ftz,en,retry + letter gate,900,0.0
+CLD2,uz reform_2026,detector alone,900,0.9611111111111111
+CLD2,uz reform_2026,retry,900,0.9911111111111112
+CLD2,uz reform_2026,retry + letter gate,900,0.9911111111111112
+CLD2,uz lat_ascii,detector alone,900,0.9911111111111112
+CLD2,uz lat_ascii,retry,900,0.9911111111111112
+CLD2,uz lat_ascii,retry + letter gate,900,0.9911111111111112
+CLD2,tr,detector alone,600,0.0
+CLD2,tr,retry,600,0.0
+CLD2,tr,retry + letter gate,600,0.0
+CLD2,az,detector alone,600,0.0
+CLD2,az,retry,600,0.0
+CLD2,az,retry + letter gate,600,0.0
+CLD2,kk,detector alone,700,0.0
+CLD2,kk,retry,700,0.0
+CLD2,kk,retry + letter gate,700,0.0
+CLD2,ky,detector alone,500,0.0
+CLD2,ky,retry,500,0.0
+CLD2,ky,retry + letter gate,500,0.0
+CLD2,ba,detector alone,900,0.0
+CLD2,ba,retry,900,0.0
+CLD2,ba,retry + letter gate,900,0.0
+CLD2,kaa,detector alone,300,0.0033333333333333335
+CLD2,kaa,retry,300,0.0033333333333333335
+CLD2,kaa,retry + letter gate,300,0.0033333333333333335
+CLD2,ru,detector alone,900,0.0
+CLD2,ru,retry,900,0.0
+CLD2,ru,retry + letter gate,900,0.0
+CLD2,en,detector alone,900,0.0
+CLD2,en,retry,900,0.0
+CLD2,en,retry + letter gate,900,0.0
+CLD3,uz reform_2026,detector alone,900,0.7911111111111111
+CLD3,uz reform_2026,retry,900,0.9922222222222222
+CLD3,uz reform_2026,retry + letter gate,900,0.9922222222222222
+CLD3,uz lat_ascii,detector alone,900,0.9922222222222222
+CLD3,uz lat_ascii,retry,900,0.9922222222222222
+CLD3,uz lat_ascii,retry + letter gate,900,0.9922222222222222
+CLD3,tr,detector alone,600,0.0
+CLD3,tr,retry,600,0.0033333333333333335
+CLD3,tr,retry + letter gate,600,0.0016666666666666668
+CLD3,az,detector alone,600,0.0
+CLD3,az,retry,600,0.0033333333333333335
+CLD3,az,retry + letter gate,600,0.0
+CLD3,kk,detector alone,700,0.0
+CLD3,kk,retry,700,0.0
+CLD3,kk,retry + letter gate,700,0.0
+CLD3,ky,detector alone,500,0.0
+CLD3,ky,retry,500,0.0
+CLD3,ky,retry + letter gate,500,0.0
+CLD3,ba,detector alone,900,0.0
+CLD3,ba,retry,900,0.0
+CLD3,ba,retry + letter gate,900,0.0
+CLD3,kaa,detector alone,300,0.0
+CLD3,kaa,retry,300,0.0
+CLD3,kaa,retry + letter gate,300,0.0
+CLD3,ru,detector alone,900,0.0
+CLD3,ru,retry,900,0.0
+CLD3,ru,retry + letter gate,900,0.0
+CLD3,en,detector alone,900,0.0
+CLD3,en,retry,900,0.0
+CLD3,en,retry + letter gate,900,0.0
